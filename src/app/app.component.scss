@@ -1,0 +1,21 @@
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.active-link {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.page-content {
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 0 1rem 2rem;
+}
+

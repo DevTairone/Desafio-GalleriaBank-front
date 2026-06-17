@@ -1,0 +1,18 @@
+<mat-toolbar color="primary" class="topbar">
+  <span>{{ title }}</span>
+  <span class="spacer"></span>
+
+  @if (authService.isAuthenticated()) {
+    <a mat-button routerLink="/usuarios" routerLinkActive="active-link">Usuarios</a>
+    <a mat-button routerLink="/clientes" routerLinkActive="active-link">Clientes</a>
+    <a mat-button routerLink="/produtos" routerLinkActive="active-link">Produtos</a>
+    <a mat-button routerLink="/pedidos" routerLinkActive="active-link">Pedidos</a>
+    <button mat-button (click)="logout()">Sair</button>
+  } @else {
+    <a mat-button routerLink="/login" routerLinkActive="active-link">Login</a>
+  }
+</mat-toolbar>
+
+<main class="page-content">
+  <router-outlet />
+</main>

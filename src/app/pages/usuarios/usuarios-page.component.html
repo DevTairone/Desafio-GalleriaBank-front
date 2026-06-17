@@ -1,0 +1,25 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Usuarios</mat-card-title>
+    <mat-card-subtitle>Esqueleto inicial com busca por ID</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="actions">
+      <mat-form-field appearance="outline">
+        <mat-label>ID do usuario</mat-label>
+        <input matInput type="number" [(ngModel)]="id" />
+      </mat-form-field>
+      <button mat-raised-button color="primary" (click)="buscarPorId()">Buscar</button>
+    </div>
+
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+
+    @if (response) {
+      <pre>{{ response | json }}</pre>
+    }
+  </mat-card-content>
+</mat-card>
+
