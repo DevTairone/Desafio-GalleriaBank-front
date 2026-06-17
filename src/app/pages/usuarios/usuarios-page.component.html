@@ -1,10 +1,33 @@
 <mat-card>
   <mat-card-header>
     <mat-card-title>Usuarios</mat-card-title>
-    <mat-card-subtitle>Esqueleto inicial com busca por ID</mat-card-subtitle>
+    <mat-card-subtitle>Cadastro e consulta</mat-card-subtitle>
   </mat-card-header>
 
   <mat-card-content>
+    <h3>Novo usuario</h3>
+    <div class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Nome</mat-label>
+        <input matInput [(ngModel)]="cadastro.nome" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Login</mat-label>
+        <input matInput [(ngModel)]="cadastro.login" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Senha</mat-label>
+        <input matInput type="password" [(ngModel)]="cadastro.senha" />
+      </mat-form-field>
+    </div>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" (click)="cadastrar()">Cadastrar</button>
+    </div>
+
+    <h3>Buscar por ID</h3>
     <div class="actions">
       <mat-form-field appearance="outline">
         <mat-label>ID do usuario</mat-label>
@@ -12,6 +35,10 @@
       </mat-form-field>
       <button mat-raised-button color="primary" (click)="buscarPorId()">Buscar</button>
     </div>
+
+    @if (success) {
+      <p class="success">{{ success }}</p>
+    }
 
     @if (error) {
       <p class="error">{{ error }}</p>
